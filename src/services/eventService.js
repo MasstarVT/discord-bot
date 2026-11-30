@@ -757,11 +757,16 @@ async function deleteEventChannel(client, event, column) {
   return true;
 }
 
+/** How long a deleted access role stays marked: Discord sends one member update per holder, which takes a while in a big event. */
+const ROLE_DELETE_MARK_MS = 10 * 60_000;
+
 /** Deletes the access role, which takes it from everyone. Failures as in deleteEventChannel. */
 async function deleteAccessRole(client, event) {
   const guild = guildFor(client, event.guildId);
   if (!event.accessRoleId || !guild) return;
   try {
+    // Discord takes the role from every holder as it goes: the member log skips those removals.
+    markBotDeletion(event.accessRoleId, 'events:cleanup', ROLE_DELETE_MARK_MS);
     await guild.roles.delete(event.accessRoleId, `Event is over: ${clampText(event.title, 60)}`);
   } catch (err) {
     if (NO_ACCESS_CODES.has(err?.code)) {

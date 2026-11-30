@@ -1,4 +1,4 @@
-//! Port of `src/utils/deletionTracker.js`: which message (or channel) deletions the bot caused, so log hooks can tell
+//! Port of `src/utils/deletionTracker.js`: which message, channel (or role) deletions the bot caused, so log hooks can tell
 //! them apart from deletions by members. In memory, per app (the JS keeps it per shard). Never fails.
 
 use std::sync::Mutex;

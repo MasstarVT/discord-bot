@@ -280,6 +280,11 @@ async function onMemberUpdate(ctx) {
   const settings = await ctx.getSettings();
   if (!settings) return;
   const d = diffMemberUpdate({ oldMember, newMember, oldKnown, now: Date.now() });
+  // A role the bot deleted (an ended event's access role) is taken from every holder: not one log per member.
+  if (d.roles) {
+    const removed = d.roles.removed.filter((id) => !wasDeletedByBot(id));
+    d.roles = d.roles.added.length || removed.length ? { added: d.roles.added, removed } : null;
+  }
 
   // One embed per changed part, in this order (MEE6 logs each separately).
   if (d.roles && isLogEventEnabled(settings, 'memberRoles')) {
