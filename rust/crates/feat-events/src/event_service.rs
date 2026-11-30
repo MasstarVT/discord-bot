@@ -1733,6 +1733,10 @@ async fn delete_event_channel(app: &App, event: &GuildEvent, column: &str) -> an
     Ok(true)
 }
 
+/// How long a deleted access role stays marked: Discord sends one member update per holder, which takes a while in a
+/// big event.
+const ROLE_DELETE_MARK_MS: f64 = 10.0 * 60_000.0;
+
 /// `deleteAccessRole(client, event)`: deletes the access role, which takes it from everyone.
 async fn delete_access_role(app: &App, event: &GuildEvent) -> anyhow::Result<()> {
     let Some(g) = guild_for(app, &event.guild_id) else { return Ok(()) };
@@ -1740,6 +1744,8 @@ async fn delete_access_role(app: &App, event: &GuildEvent) -> anyhow::Result<()>
     let res: anyhow::Result<()> = async {
         let http = app.http().ok_or_else(|| anyhow::anyhow!("Discord is not connected"))?;
         let r = rid(role).ok_or_else(|| anyhow::anyhow!("bad role id"))?;
+        // Discord takes the role from every holder as it goes: the member log skips those removals.
+        mark_bot_deletion(app, &[role], Some("events:cleanup"), Some(ROLE_DELETE_MARK_MS));
         http.delete_role(g, r, Some(&format!("Event is over: {}", clamp_text(&event.title, 60)))).await?;
         Ok(())
     }

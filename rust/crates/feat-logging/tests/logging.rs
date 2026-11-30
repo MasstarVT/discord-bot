@@ -1218,6 +1218,28 @@ async fn member_update_hook_logs_parts_separately_and_dedupes_unknown_timeouts()
 }
 
 #[tokio::test]
+async fn member_update_hook_skips_a_role_the_bot_is_deleting() {
+    let s = setup(ALL, true, "memberLogChannelId").await;
+    installed(&s);
+    let upd = |old: serenity::all::Member, new: serenity::all::Member| GuildMemberUpdate { guild_id: gid(), old_member: Some(old), member: new, old_known: true };
+    let with = |roles: &[&str]| {
+        let roles = json!(roles);
+        member("222222222222222222", move |v| v["roles"] = roles.clone())
+    };
+    bot_core::deletion_tracker::mark_bot_deletion(&s.t, &["444444444444444444"], Some("events:cleanup"), None);
+    s.t.run_hooks(upd(with(&[BOT_ROLE, "444444444444444444"]), with(&[BOT_ROLE]))).await;
+    s.flush().await;
+    assert_eq!(s.rec.count(), 0, "only the deleted role left: nothing to log");
+
+    // Another change in the same update still logs, without the deleted role.
+    s.t.run_hooks(upd(with(&["444444444444444444"]), with(&[BOT_ROLE]))).await;
+    s.flush().await;
+    assert_eq!(s.rec.count(), 1);
+    assert_eq!(s.rec.field(0, "✅ Added").as_deref(), Some(format!("<@&{BOT_ROLE}>").as_str()));
+    assert_eq!(s.rec.field(0, "❌ Removed"), None);
+}
+
+#[tokio::test]
 async fn the_bot_member_or_its_role_changing_clears_the_dead_channel_memo() {
     let s = setup(P::VIEW_CHANNEL, true, "memberLogChannelId").await;
     installed(&s);
