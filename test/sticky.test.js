@@ -24,6 +24,7 @@ const { HOOK_ORDER } = await import('../src/config/hookPoints.js');
 const { LIMITS, PERMISSION_LEVELS } = await import('../src/config/constants.js');
 const { CUSTOM_ID_PREFIXES } = await import('../src/config/customIds.js');
 const { updateSettings } = await import('../src/services/settingsService.js');
+const { wasDeletedByBot } = await import('../src/utils/deletionTracker.js');
 
 const {
   STICKY, StickyError, createScheduler, getChannels, peekChannels, invalidate, renderSticky, embedPart, resendSticky,
@@ -331,6 +332,8 @@ test('resend: posts, then deletes the previous message before posting the next o
   channel.lastMessageId = '9999'; // chat moved on
   assert.equal(await resendSticky(client, 'G1', 'C1'), 'sent');
   assert.deepEqual(log, [`delete ${first}`, 'send'], 'old one first, then the new one');
+  // The old sticky may not be cached (a restart): the mark keeps the message log from posting "not cached" for it.
+  assert.equal(wasDeletedByBot(first), 'sticky');
   assert.notEqual(rows.get('C1').lastMessageId, first);
   assert.equal(rows.get('C1').lastMessageId, channel.lastMessageId);
 });

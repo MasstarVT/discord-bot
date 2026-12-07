@@ -320,6 +320,8 @@ async fn db_set_posts_at_once_and_a_replacement_deletes_the_previous_message_fir
     assert_eq!(order, vec![format!("DELETE /channels/{ch}/messages/{first}"), format!("POST /channels/{ch}/messages")]);
     // Our own delete costs no query afterwards.
     assert!(svc::consume_self_deleted(&d.t, &first));
+    // The old sticky may not be cached (a restart): the mark keeps the message log from posting "not cached" for it.
+    assert_eq!(bot_core::deletion_tracker::was_deleted_by_bot(&d.t, &first).as_deref(), Some("sticky"));
 
     // The text form keeps the embed; a plain set replaces both.
     svc::set_sticky(&d.t, SetArgs { keep_embed: true, ..d.args(ch, Some("Edited")) }).await.expect("set");

@@ -450,6 +450,9 @@ fn parse_id(s: &str) -> Option<u64> {
 async fn delete_message(app: &App, guild_id: &str, channel_id: ChannelId, message_id: &str) -> bool {
     let (Some(http), Some(mid)) = (app.http(), parse_id(message_id)) else { return false };
     mark_self_deleted(app, message_id);
+    // The old sticky is often not cached (a restart since it was posted): without this mark the message log would
+    // post "Message was not cached" for the bot's own repost.
+    bot_core::deletion_tracker::mark_bot_deletion(app, &[message_id], Some("sticky"), None);
     match http.delete_message(channel_id, MessageId::new(mid), None).await {
         Ok(()) => true,
         Err(e) => {
