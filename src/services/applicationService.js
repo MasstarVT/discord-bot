@@ -28,6 +28,7 @@ import { TimeoutError, ackBudgetMs, createKeyedMutex, withTimeout } from '../uti
 import { clampText } from '../utils/text.js';
 import { discordTimestamp } from '../utils/time.js';
 import logger from '../utils/logger.js';
+import { markBotDeletion } from '../utils/deletionTracker.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -531,7 +532,10 @@ export function pendingCount(formId) {
 export async function deleteMessageQuietly(guild, channelId, messageId) {
   try {
     const channel = channelId ? (guild.channels.cache.get(channelId) ?? await guild.channels.fetch(channelId).catch(() => null)) : null;
-    if (channel?.isTextBased?.()) await channel.messages.delete(messageId);
+    if (channel?.isTextBased?.()) {
+      markBotDeletion(messageId, 'applications'); // a panel or review post of the bot, maybe not cached: not logged
+      await channel.messages.delete(messageId);
+    }
   } catch (err) {
     if (!GONE_CODES.has(err?.code)) logger.debug(`[applications] could not delete message ${messageId}: ${err?.message}`);
   }

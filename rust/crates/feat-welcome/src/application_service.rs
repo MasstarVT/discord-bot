@@ -1062,6 +1062,7 @@ pub async fn delete_message_quietly(app: &App, guild_id: GuildId, channel_id: Op
     if !bot_core::permissions::is_text_based(&channel) {
         return;
     }
+    bot_core::deletion_tracker::mark_bot_deletion(app, &[message_id], Some("applications"), None); // a panel or review post of the bot, maybe not cached: not logged
     if let Err(e) = io(app).delete_message(channel.id, MessageId::new(m)).await
         && !e.code.is_some_and(|c| GONE_CODES.contains(&c))
     {

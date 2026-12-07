@@ -14,6 +14,7 @@ import {
 } from '../utils/customEmbed.js';
 import { checkChannelUsable, missingBotPermissions, permissionNames } from '../utils/interactionHelpers.js';
 import logger from '../utils/logger.js';
+import { markBotDeletion } from '../utils/deletionTracker.js';
 
 export const STICKY = Object.freeze({
   // A re-send waits until the channel has been quiet this long...
@@ -269,6 +270,9 @@ export function consumeSelfDeleted(messageId) {
 async function deleteMessage(channel, messageId) {
   if (!channel?.messages || !messageId) return false;
   markSelfDeleted(messageId);
+  // The old sticky is often not cached (a restart since it was posted): without this mark the message log would
+  // post "Message was not cached" for the bot's own repost.
+  markBotDeletion(messageId, 'sticky');
   try {
     await channel.messages.delete(messageId);
     return true;
