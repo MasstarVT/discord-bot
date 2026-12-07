@@ -1,6 +1,6 @@
 //! Port of `src/services/ticketService.js` (pkg-tickets): panels with buttons or a dropdown, private ticket channels,
 //! claim / close / reopen / delete, categories, per-user open-ticket limits (race-safe under an advisory lock) and
-//! HTML transcripts. Split by concern; everything is re-exported here, so other crates (the dashboard) call
+//! plain-text transcripts. Split by concern; everything is re-exported here, so other crates (the dashboard) call
 //! `feat_tickets::ticket_service::<fn>`.
 
 pub mod components;

@@ -385,26 +385,25 @@ fn transcripts_match_the_js_byte_for_byte() {
         let meta: svc::TranscriptMeta = serde_json::from_value(c["meta"].clone()).unwrap();
         let entries: Vec<svc::Entry> = serde_json::from_value(c["entries"].clone()).unwrap();
         let max = c["maxBytes"].as_u64().map(|m| m as usize).unwrap_or(svc::MAX_TRANSCRIPT_BYTES);
-        let r = svc::render_transcript_html(&meta, &entries, c["tz"].as_str().unwrap(), max);
+        let r = svc::render_transcript_text(&meta, &entries, c["tz"].as_str().unwrap(), max);
         let name = c["name"].as_str().unwrap();
         assert_eq!(r.included as u64, c["out"]["included"].as_u64().unwrap(), "{name} included");
         assert_eq!(r.omitted as u64, c["out"]["omitted"].as_u64().unwrap(), "{name} omitted");
-        assert_eq!(r.html, c["out"]["html"].as_str().unwrap(), "{name} html");
+        assert_eq!(r.text, c["out"]["text"].as_str().unwrap(), "{name} text");
     }
 }
 
 #[test]
-fn transcript_html_is_safe() {
+fn transcript_text_defaults_and_layout() {
     let f = fixture();
     let nasty = &f["transcripts"][0];
     let meta: svc::TranscriptMeta = serde_json::from_value(nasty["meta"].clone()).unwrap();
     let entries: Vec<svc::Entry> = serde_json::from_value(nasty["entries"].clone()).unwrap();
-    let html = svc::render_transcript_html_default(&meta, &entries).html;
-    let lower = html.to_lowercase();
-    assert!(html.contains("&lt;img src=x"));
-    assert!(!lower.contains("<img") && !lower.contains("<script") && !lower.contains("javascript:") && !lower.contains("<iframe") && !lower.contains("<link"));
-    assert!(html.contains("default-src 'none'"));
-    assert!(!html.contains("onmouseover=\"x"));
+    let text = svc::render_transcript_text_default(&meta, &entries).text;
+    assert!(text.starts_with("Ticket #0007 transcript\n"));
+    assert!(!text.contains('\r'));
+    assert!(!text.contains("javascript:"), "a non-http link is left out");
+    assert!(!text.contains(" \n"), "no trailing spaces");
 }
 
 #[tokio::test]

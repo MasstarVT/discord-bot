@@ -70,7 +70,7 @@ pub const DESCRIPTIONS: [(&str, &str); 42] = [
     ("giveaways", "Button-entry giveaways with role requirements, weighted odds, rerolls and XP or coin prizes."),
     ("polls", "Single or multiple choice polls with live results and an end time."),
     ("starboard", "Reposts popular messages to a showcase channel once they collect enough reactions."),
-    ("tickets", "Support ticket panels with categories, staff claiming and HTML transcripts."),
+    ("tickets", "Support ticket panels with categories, staff claiming and text transcripts."),
     ("tempvoice", "Join-to-create voice channels that their owners can lock, rename and resize."),
     ("stats", "Channel names that count members, bots, online members, boosts and more."),
     ("birthdays", "Members save their birthday and the bot announces it, with an optional birthday role."),

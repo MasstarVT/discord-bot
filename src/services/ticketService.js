@@ -1,5 +1,5 @@
 // Ticketing (pkg-tickets.md): panels with buttons or a dropdown, private ticket channels, claim / close / reopen / delete,
-// categories, per-user open-ticket limits (race-safe under an advisory lock) and HTML transcripts.
+// categories, per-user open-ticket limits (race-safe under an advisory lock) and plain-text transcripts.
 // Everything lives here: pure helpers, the DB access for TicketPanel / TicketPanelOption / Ticket, the open flow, the lifecycle
 // actions, the transcript builder, the persistent component handlers and the channelDelete hook body.
 // Side-effect free at import: no timers, no I/O, no queries. Module-level state is limited to Maps, keyed mutexes and throttles
@@ -1618,22 +1618,18 @@ export function normalizeMessage(message, guild) {
   };
 }
 
-const TRANSCRIPT_CSS = 'body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}'
-  + 'dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}'
-  + '.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}'
-  + '.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}'
-  + '.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}'
-  + '.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}';
+const TRANSCRIPT_RULE = '─'.repeat(48);
 
 /**
- * A self-contained HTML transcript: no scripts, images or remote loads (a CSP meta blocks them too), every dynamic value
- * escaped. When the file would exceed `maxBytes` the oldest messages are dropped and the header says so.
+ * A plain-text transcript, so Discord shows it as a readable preview (an HTML file shows as source code). Message lines are
+ * indented under a `Name · time` heading; embeds sit behind a bar. When the file would exceed `maxBytes` the oldest messages
+ * are dropped and the header says so.
  * @param {object} meta ticket and server details (see buildTranscript)
  * @param {Array<object>} entries chronological entries from normalizeMessage
  * @param {{ timeZone?: string, maxBytes?: number }} [opts]
- * @returns {{ html: string, included: number, omitted: number }}
+ * @returns {{ text: string, included: number, omitted: number }}
  */
-export function renderTranscriptHtml(meta, entries, { timeZone = 'UTC', maxBytes = MAX_TRANSCRIPT_BYTES } = {}) {
+export function renderTranscriptText(meta, entries, { timeZone = 'UTC', maxBytes = MAX_TRANSCRIPT_BYTES } = {}) {
   const tz = isValidTimeZone(timeZone) ? timeZone : 'UTC';
   let formatter = null;
   try {
@@ -1649,72 +1645,69 @@ export function renderTranscriptHtml(meta, entries, { timeZone = 'UTC', maxBytes
       return '—';
     }
   };
-  const isoOf = (ms) => {
-    const d = new Date(Number(ms));
-    return Number.isNaN(d.getTime()) ? '' : d.toISOString();
-  };
-  const esc = escapeHtml;
-  const num = esc(meta.num);
+  const lines = (s) => String(s ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const indent = (s, prefix) => lines(s).map((l) => `${prefix}${l}`.replace(/ +$/, '')).join('\n');
+  const list = entries ?? [];
+  const names = new Map(list.map((e) => [e.id, e.authorName]));
 
-  const article = (e) => {
-    let h = `<article class="msg${e.bot ? ' bot' : ''}${e.system ? ' sys' : ''}" id="m-${esc(e.id)}">`
-      + `<div class="meta"><span class="author">${esc(e.authorName)}</span> <span class="tag">${esc(e.authorTag)} · ${esc(e.authorId)}</span>`
-      + `${e.bot ? ' <span class="badge">BOT</span>' : ''} <time datetime="${esc(isoOf(e.createdTimestamp))}">${esc(fmtTime(e.createdTimestamp))}</time>`
-      + `${e.editedTimestamp ? ` <span class="edited">(edited ${esc(fmtTime(e.editedTimestamp))})</span>` : ''}</div>`;
-    if (e.replyToId) h += `<div class="reply">↪ <a href="#m-${esc(e.replyToId)}">reply</a></div>`;
-    if (e.system) h += `<div class="sys">${esc(e.systemLabel || 'system message')}</div>`;
-    if (e.content) h += `<div class="content">${esc(e.content)}</div>`;
+  const block = (e) => {
+    const out = [`${e.authorName}${e.authorTag && e.authorTag !== e.authorName ? ` (${e.authorTag})` : ''}${e.bot ? ' [BOT]' : ''}`
+      + ` · ${fmtTime(e.createdTimestamp)}${e.editedTimestamp ? ` (edited ${fmtTime(e.editedTimestamp)})` : ''}`];
+    if (e.replyToId) out.push(`  ↪ replying to ${names.has(e.replyToId) ? names.get(e.replyToId) : 'an earlier message'}`);
+    if (e.system) out.push(`  * ${e.systemLabel || 'system message'}`);
+    if (e.content) out.push(indent(e.content, '  '));
     for (const em of e.embeds ?? []) {
-      h += '<div class="embed">';
-      if (em.title) h += `<div class="et">${esc(em.title)}</div>`;
-      if (em.description) h += `<div class="ed">${esc(em.description)}</div>`;
-      for (const f of em.fields ?? []) h += `<div class="ef"><b>${esc(f.name)}</b><div>${esc(f.value)}</div></div>`;
-      if (em.footer) h += `<div class="eft">${esc(em.footer)}</div>`;
-      h += '</div>';
+      const parts = [];
+      if (em.title) parts.push(indent(em.title, '  │ '));
+      if (em.description) parts.push(indent(em.description, '  │ '));
+      for (const f of em.fields ?? []) parts.push(indent(`${f.name}: ${f.value}`, '  │ '));
+      if (em.footer) parts.push(indent(em.footer, '  │ '));
+      if (parts.length) out.push(...parts);
     }
     for (const a of e.attachments ?? []) {
       const size = a.size ? ` (${formatBytes(a.size)})` : '';
-      h += isHttpUrl(a.url)
-        ? `<div class="att">📎 <a href="${esc(a.url)}" rel="noopener noreferrer nofollow">${esc(a.name)}</a>${size}</div>`
-        : `<div class="att">📎 ${esc(a.name)}${size}</div>`;
+      out.push(`  📎 ${a.name}${size}${isHttpUrl(a.url) ? ` ${a.url}` : ''}`);
     }
-    for (const s of e.stickers ?? []) h += `<div class="att">🏷️ Sticker: ${esc(s)}</div>`;
-    return `${h}</article>\n`;
+    for (const s of e.stickers ?? []) out.push(`  🏷️ Sticker: ${s}`);
+    return `${out.join('\n')}\n\n`;
   };
 
-  const head = (omitted) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ticket #${num} · ${esc(meta.guildName)} — transcript</title>
-<style>${TRANSCRIPT_CSS}</style>
-</head><body>
-<header><h1>Ticket #${num}</h1><dl>
-<dt>Server</dt><dd>${esc(meta.guildName)}</dd><dt>Channel</dt><dd>#${esc(meta.channelName)}</dd><dt>Panel</dt><dd>${esc(meta.panelName || '—')}</dd>
-<dt>Opened by</dt><dd>${esc(meta.ownerTag)} (${esc(meta.ownerId)})</dd><dt>Opened</dt><dd>${esc(fmtTime(meta.openedAt))}</dd>
-<dt>Claimed by</dt><dd>${esc(meta.claimedTag || '—')}</dd><dt>Closed</dt><dd>${esc(meta.closedAt ? fmtTime(meta.closedAt) : '—')}</dd><dt>Reason</dt><dd>${esc(meta.reason || '—')}</dd>
-<dt>Times</dt><dd>${esc(tz)}</dd>
-</dl>${omitted ? `<p class="note">${omitted} earlier messages are not included (file size limit).</p>` : ''}${meta.truncated === 'limit' ? `<p class="note">Only the last ${MAX_TRANSCRIPT_MESSAGES} messages are included.</p>` : ''}${meta.truncated === 'time' ? '<p class="note">The transcript stopped early (time limit); older messages are missing.</p>' : ''}
-</header><main>
-`;
-  const foot = (included) => `</main><footer>Generated ${esc(fmtTime(meta.generatedAt))} by ${esc(meta.generatedByTag)} · ${included} message(s) · Attachment links point to Discord and may stop working.</footer>
-</body></html>
-`;
+  const head = (omitted) => {
+    const rows = [
+      ['Server', meta.guildName],
+      ['Channel', `#${meta.channelName}`],
+      ['Panel', meta.panelName || '—'],
+      ['Opened by', `${meta.ownerTag} (${meta.ownerId})`],
+      ['Opened', fmtTime(meta.openedAt)],
+      ['Claimed by', meta.claimedTag || '—'],
+      ['Closed', meta.closedAt ? fmtTime(meta.closedAt) : '—'],
+      ['Reason', meta.reason || '—'],
+      ['Times', tz],
+    ];
+    const notes = [];
+    if (omitted) notes.push(`${omitted} earlier messages are not included (file size limit).`);
+    if (meta.truncated === 'limit') notes.push(`Only the last ${MAX_TRANSCRIPT_MESSAGES} messages are included.`);
+    if (meta.truncated === 'time') notes.push('The transcript stopped early (time limit); older messages are missing.');
+    return `Ticket #${meta.num} transcript\n${TRANSCRIPT_RULE}\n`
+      + rows.map(([k, v]) => `${k}:`.padEnd(12) + lines(v).join(`\n${' '.repeat(12)}`)).join('\n')
+      + `\n${notes.map((n) => `\n! ${n}`).join('')}${notes.length ? '\n' : ''}${TRANSCRIPT_RULE}\n\n`;
+  };
+  const foot = (included) => `${TRANSCRIPT_RULE}\nGenerated ${fmtTime(meta.generatedAt)} by ${meta.generatedByTag} · ${included} message(s)\n`
+    + 'Attachment links point to Discord and may stop working.\n';
 
-  const list = entries ?? [];
-  const articles = list.map(article);
+  const blocks = list.map(block);
   const fixed = Buffer.byteLength(head(list.length)) + Buffer.byteLength(foot(list.length)) + 512;
   let sum = 0;
   let start = list.length;
   for (let i = list.length - 1; i >= 0; i--) {
-    const b = Buffer.byteLength(articles[i]);
+    const b = Buffer.byteLength(blocks[i]);
     if (fixed + sum + b > maxBytes) break;
     sum += b;
     start = i;
   }
   const included = list.length - start;
   const omitted = start;
-  return { html: head(omitted) + articles.slice(start).join('') + foot(included), included, omitted };
+  return { text: head(omitted) + blocks.slice(start).join('') + foot(included), included, omitted };
 }
 
 /**
@@ -1772,9 +1765,9 @@ export async function buildTranscript({ guild, ticket, channel, settings, genera
       generatedAt: Date.now(),
       generatedByTag: generatedBy?.tag ?? generatedBy?.username ?? 'the bot',
     };
-    const { html, included, omitted } = renderTranscriptHtml(meta, entries, { timeZone });
-    const buf = Buffer.from(html, 'utf8');
-    const name = `transcript-ticket-${num}.html`;
+    const { text, included, omitted } = renderTranscriptText(meta, entries, { timeZone });
+    const buf = Buffer.from(text, 'utf8');
+    const name = `transcript-ticket-${num}.txt`;
     const description = `Ticket #${num} transcript`;
 
     const embed = guildEmbed(settings, `📄 Ticket #${num} transcript`).addFields(

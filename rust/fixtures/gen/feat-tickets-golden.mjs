@@ -261,8 +261,19 @@ const transcriptCases = [
   { name: 'system', meta: baseMeta(), entries: [entry(2, { system: true, systemLabel: 'pinned a message', content: '', bot: true }), entry(4, { system: true, systemLabel: '' })], tz: 'UTC' },
   { name: 'cap', meta: baseMeta(), entries: Array.from({ length: 200 }, (_, i) => entry(i, { content: 'x'.repeat(100) })), tz: 'UTC', maxBytes: 4096 },
   { name: 'unicode', meta: { ...baseMeta(), guildName: 'Ünïcødé 🎫' }, entries: [entry(5, { content: 'héllo 🎫 世界' })], tz: 'Australia/Lord_Howe' },
+  {
+    name: 'conversation',
+    meta: { ...baseMeta(), reason: 'two\r\nlines', claimedTag: 'mod#0' },
+    entries: [
+      entry(1, { content: 'line one\r\nline two  \n\n  indented\rold mac', embeds: [{ title: 'T\nT2', description: 'd1\n\nd3', fields: [{ name: 'a\nb', value: 'c\nd' }], footer: 'f ' }] }),
+      entry(2, { authorName: 'bob#0', replyToId: 'm1', content: ' ' }),
+      entry(3, { authorName: 'Ann', authorTag: '', replyToId: 'nowhere', editedTimestamp: 0, attachments: [{ name: 'a b.txt', url: 'https://cdn.discordapp.com/x', size: 1023 }] }),
+      entry(4, { authorName: 'Ann', replyToId: '', system: true, systemLabel: 'joined the server', content: 'hi', stickers: ['s1', 's2'] }),
+    ],
+    tz: 'Asia/Kolkata',
+  },
 ];
-const transcripts = transcriptCases.map((c) => ({ ...c, out: svc.renderTranscriptHtml(c.meta, c.entries, { timeZone: c.tz, ...(c.maxBytes ? { maxBytes: c.maxBytes } : {}) }) }));
+const transcripts = transcriptCases.map((c) => ({ ...c, out: svc.renderTranscriptText(c.meta, c.entries, { timeZone: c.tz, ...(c.maxBytes ? { maxBytes: c.maxBytes } : {}) }) }));
 
 // normalizeMessage: raw Discord API messages, turned into the discord.js shapes the function reads.
 const guildData = { roles: { '700000000000000002': 'mods' }, channels: { '700000000000000003': 'general' } };
