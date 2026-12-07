@@ -121,7 +121,7 @@ Setup pickers that a feature writes to or hands out (destinations, reward and pa
 - **Code:** `/ticket` (staff = MODERATOR+ or panel manager role), `/ticket-panel`, `src/plugins/tickets.js`.
 - **customIds:** `ticket:open:{panelId}:{optionId}`, `ticket:{action}:{ticketId}`, `ticket-select:{panelId}`, `ticket-modal:{panelId}:{optionId}` / `ticket-modal:tpl:{panelId}:{kind}`; the modal has `module: null`: the editor re-checks ADMIN, the reason form the module.
 - **Hook:** `channelDelete:tickets` (`always`).
-- **Gotchas:** delete saves an HTML transcript; a cache miss is never a deleted channel.
+- **Gotchas:** delete saves a plain-text transcript (`.txt`, so Discord previews it instead of showing HTML source); a cache miss is never a deleted channel.
 
 ### 🔊 Temporary Channels — `tempvoice`
 - **Code:** `/voice`, `/voice-hub`, `src/plugins/temp-voice.js`.

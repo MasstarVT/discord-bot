@@ -1,5 +1,5 @@
-//! Transcripts (§6.10): message normalisation, the self-contained HTML file (no scripts, images or remote loads; a
-//! CSP meta blocks them too; every dynamic value escaped), the history reader and the summary embed.
+//! Transcripts (§6.10): message normalisation, the plain-text file (Discord previews a `.txt`; an HTML file shows as
+//! source code), the history reader and the summary embed.
 
 use std::sync::LazyLock;
 
@@ -187,14 +187,7 @@ pub fn normalize_message(message: &Message, guild: Option<&Guild>) -> Entry {
     }
 }
 
-const TRANSCRIPT_CSS: &str = concat!(
-    "body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}",
-    "dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}",
-    ".msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}",
-    ".content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}",
-    ".embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}",
-    ".sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}",
-);
+const TRANSCRIPT_RULE: &str = "────────────────────────────────────────────────";
 
 /// Ticket and server details of a transcript.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -225,123 +218,131 @@ pub fn format_en_gb(ms: f64, tz: &str) -> String {
     format!("{} {month} {}, {:02}:{:02}", p.day, p.year, p.hour, p.minute)
 }
 
-/// The rendered transcript: the HTML, and how many messages it holds and left out.
+/// The rendered transcript: the text, and how many messages it holds and left out.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RenderedTranscript {
-    pub html: String,
+    pub text: String,
     pub included: usize,
     pub omitted: usize,
 }
 
-/// `renderTranscriptHtml(meta, entries, { timeZone, maxBytes })`: when the file would exceed `max_bytes` the oldest
-/// messages are dropped and the header says so.
-pub fn render_transcript_html(meta: &TranscriptMeta, entries: &[Entry], time_zone: &str, max_bytes: usize) -> RenderedTranscript {
+/// The lines of `s`, with `\r\n` and `\r` read as line breaks.
+fn text_lines(s: &str) -> Vec<String> {
+    s.replace("\r\n", "\n").replace('\r', "\n").split('\n').map(str::to_string).collect()
+}
+
+/// Every line of `s` behind `prefix`, trailing spaces removed.
+fn indent_lines(s: &str, prefix: &str) -> String {
+    text_lines(s).iter().map(|l| format!("{prefix}{l}").trim_end_matches(' ').to_string()).collect::<Vec<_>>().join("\n")
+}
+
+/// `renderTranscriptText(meta, entries, { timeZone, maxBytes })`: a plain-text transcript, so Discord shows a readable
+/// preview. When the file would exceed `max_bytes` the oldest messages are dropped and the header says so.
+pub fn render_transcript_text(meta: &TranscriptMeta, entries: &[Entry], time_zone: &str, max_bytes: usize) -> RenderedTranscript {
     let tz = if is_valid_time_zone(time_zone) { time_zone.to_string() } else { "UTC".to_string() };
     let fmt_time = |ms: Option<f64>| match ms {
         Some(v) if v.is_finite() && bot_util::js::to_iso_string(v).is_some() => format_en_gb(v, &tz),
         _ => "—".to_string(),
     };
-    let iso_of = |ms: Option<f64>| bot_util::js::to_iso_string(ms.unwrap_or(0.0)).unwrap_or_default();
-    let esc = escape_html;
-    let num = esc(&meta.num);
+    let names: std::collections::HashMap<&str, &str> = entries.iter().map(|e| (e.id.as_str(), e.author_name.as_str())).collect();
 
-    let article = |e: &Entry| -> String {
-        let mut h = format!(
-            "<article class=\"msg{}{}\" id=\"m-{}\"><div class=\"meta\"><span class=\"author\">{}</span> <span class=\"tag\">{} · {}</span>{} <time datetime=\"{}\">{}</time>{}</div>",
-            if e.bot { " bot" } else { "" },
-            if e.system { " sys" } else { "" },
-            esc(&e.id),
-            esc(&e.author_name),
-            esc(&e.author_tag),
-            esc(&e.author_id),
-            if e.bot { " <span class=\"badge\">BOT</span>" } else { "" },
-            esc(&iso_of(e.created_timestamp.map(|t| t as f64))),
-            esc(&fmt_time(e.created_timestamp.map(|t| t as f64))),
-            match e.edited_timestamp {
-                Some(t) if t != 0 => format!(" <span class=\"edited\">(edited {})</span>", esc(&fmt_time(Some(t as f64)))),
-                _ => String::new(),
-            },
-        );
+    let block = |e: &Entry| -> String {
+        let tag = if !e.author_tag.is_empty() && e.author_tag != e.author_name { format!(" ({})", e.author_tag) } else { String::new() };
+        let edited = match e.edited_timestamp {
+            Some(t) if t != 0 => format!(" (edited {})", fmt_time(Some(t as f64))),
+            _ => String::new(),
+        };
+        let mut out = vec![format!(
+            "{}{tag}{} · {}{edited}",
+            e.author_name,
+            if e.bot { " [BOT]" } else { "" },
+            fmt_time(e.created_timestamp.map(|t| t as f64)),
+        )];
         if let Some(r) = e.reply_to_id.as_deref().filter(|r| !r.is_empty()) {
-            h.push_str(&format!("<div class=\"reply\">↪ <a href=\"#m-{}\">reply</a></div>", esc(r)));
+            out.push(format!("  ↪ replying to {}", names.get(r).copied().unwrap_or("an earlier message")));
         }
         if e.system {
-            h.push_str(&format!("<div class=\"sys\">{}</div>", esc(if e.system_label.is_empty() { "system message" } else { &e.system_label })));
+            out.push(format!("  * {}", if e.system_label.is_empty() { "system message" } else { &e.system_label }));
         }
         if !e.content.is_empty() {
-            h.push_str(&format!("<div class=\"content\">{}</div>", esc(&e.content)));
+            out.push(indent_lines(&e.content, "  "));
         }
         for em in &e.embeds {
-            h.push_str("<div class=\"embed\">");
             if !em.title.is_empty() {
-                h.push_str(&format!("<div class=\"et\">{}</div>", esc(&em.title)));
+                out.push(indent_lines(&em.title, "  │ "));
             }
             if !em.description.is_empty() {
-                h.push_str(&format!("<div class=\"ed\">{}</div>", esc(&em.description)));
+                out.push(indent_lines(&em.description, "  │ "));
             }
             for f in &em.fields {
-                h.push_str(&format!("<div class=\"ef\"><b>{}</b><div>{}</div></div>", esc(&f.name), esc(&f.value)));
+                out.push(indent_lines(&format!("{}: {}", f.name, f.value), "  │ "));
             }
             if !em.footer.is_empty() {
-                h.push_str(&format!("<div class=\"eft\">{}</div>", esc(&em.footer)));
+                out.push(indent_lines(&em.footer, "  │ "));
             }
-            h.push_str("</div>");
         }
         for a in &e.attachments {
             let size = if a.size != 0 { format!(" ({})", format_bytes(a.size as f64)) } else { String::new() };
-            if is_http_url(&a.url) {
-                h.push_str(&format!("<div class=\"att\">📎 <a href=\"{}\" rel=\"noopener noreferrer nofollow\">{}</a>{size}</div>", esc(&a.url), esc(&a.name)));
-            } else {
-                h.push_str(&format!("<div class=\"att\">📎 {}{size}</div>", esc(&a.name)));
-            }
+            let url = if is_http_url(&a.url) { format!(" {}", a.url) } else { String::new() };
+            out.push(format!("  📎 {}{size}{url}", a.name));
         }
         for s in &e.stickers {
-            h.push_str(&format!("<div class=\"att\">🏷️ Sticker: {}</div>", esc(s)));
+            out.push(format!("  🏷️ Sticker: {s}"));
         }
-        format!("{h}</article>\n")
+        format!("{}\n\n", out.join("\n"))
     };
 
     let closed = meta.closed_at.filter(|c| *c != 0.0 && !c.is_nan()).map(|c| fmt_time(Some(c))).unwrap_or_else(|| "—".into());
     let head = |omitted: usize| -> String {
-        let mut notes = String::new();
+        let or_dash = |s: &str| if s.is_empty() { "—".to_string() } else { s.to_string() };
+        let rows: [(&str, String); 9] = [
+            ("Server", meta.guild_name.clone()),
+            ("Channel", format!("#{}", meta.channel_name)),
+            ("Panel", or_dash(&meta.panel_name)),
+            ("Opened by", format!("{} ({})", meta.owner_tag, meta.owner_id)),
+            ("Opened", fmt_time(meta.opened_at)),
+            ("Claimed by", or_dash(&meta.claimed_tag)),
+            ("Closed", closed.clone()),
+            ("Reason", or_dash(&meta.reason)),
+            ("Times", tz.clone()),
+        ];
+        let pad = " ".repeat(12);
+        let body = rows
+            .iter()
+            .map(|(k, v)| format!("{:<12}{}", format!("{k}:"), text_lines(v).join(&format!("\n{pad}"))))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut notes: Vec<String> = Vec::new();
         if omitted > 0 {
-            notes.push_str(&format!("<p class=\"note\">{omitted} earlier messages are not included (file size limit).</p>"));
+            notes.push(format!("{omitted} earlier messages are not included (file size limit)."));
         }
         if meta.truncated.as_deref() == Some("limit") {
-            notes.push_str(&format!("<p class=\"note\">Only the last {MAX_TRANSCRIPT_MESSAGES} messages are included.</p>"));
+            notes.push(format!("Only the last {MAX_TRANSCRIPT_MESSAGES} messages are included."));
         }
         if meta.truncated.as_deref() == Some("time") {
-            notes.push_str("<p class=\"note\">The transcript stopped early (time limit); older messages are missing.</p>");
+            notes.push("The transcript stopped early (time limit); older messages are missing.".into());
         }
-        let or_dash = |s: &str| if s.is_empty() { "—".to_string() } else { s.to_string() };
+        let notes_text: String = notes.iter().map(|n| format!("\n! {n}")).collect();
         format!(
-            "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #{num} · {gn} — transcript</title>\n<style>{TRANSCRIPT_CSS}</style>\n</head><body>\n<header><h1>Ticket #{num}</h1><dl>\n<dt>Server</dt><dd>{gn}</dd><dt>Channel</dt><dd>#{cn}</dd><dt>Panel</dt><dd>{pn}</dd>\n<dt>Opened by</dt><dd>{ot} ({oi})</dd><dt>Opened</dt><dd>{opened}</dd>\n<dt>Claimed by</dt><dd>{ct}</dd><dt>Closed</dt><dd>{closed}</dd><dt>Reason</dt><dd>{reason}</dd>\n<dt>Times</dt><dd>{tz}</dd>\n</dl>{notes}\n</header><main>\n",
-            gn = esc(&meta.guild_name),
-            cn = esc(&meta.channel_name),
-            pn = esc(&or_dash(&meta.panel_name)),
-            ot = esc(&meta.owner_tag),
-            oi = esc(&meta.owner_id),
-            opened = esc(&fmt_time(meta.opened_at)),
-            ct = esc(&or_dash(&meta.claimed_tag)),
-            closed = esc(&closed),
-            reason = esc(&or_dash(&meta.reason)),
-            tz = esc(&tz),
+            "Ticket #{} transcript\n{TRANSCRIPT_RULE}\n{body}\n{notes_text}{}{TRANSCRIPT_RULE}\n\n",
+            meta.num,
+            if notes.is_empty() { "" } else { "\n" }
         )
     };
     let foot = |included: usize| -> String {
         format!(
-            "</main><footer>Generated {} by {} · {included} message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
-            esc(&fmt_time(meta.generated_at)),
-            esc(&meta.generated_by_tag)
+            "{TRANSCRIPT_RULE}\nGenerated {} by {} · {included} message(s)\nAttachment links point to Discord and may stop working.\n",
+            fmt_time(meta.generated_at),
+            meta.generated_by_tag
         )
     };
 
-    let articles: Vec<String> = entries.iter().map(article).collect();
+    let blocks: Vec<String> = entries.iter().map(block).collect();
     let fixed = head(entries.len()).len() + foot(entries.len()).len() + 512;
     let mut sum = 0;
     let mut start = entries.len();
     for i in (0..entries.len()).rev() {
-        let b = articles[i].len();
+        let b = blocks[i].len();
         if fixed + sum + b > max_bytes {
             break;
         }
@@ -350,12 +351,12 @@ pub fn render_transcript_html(meta: &TranscriptMeta, entries: &[Entry], time_zon
     }
     let included = entries.len() - start;
     let omitted = start;
-    RenderedTranscript { html: format!("{}{}{}", head(omitted), articles[start..].concat(), foot(included)), included, omitted }
+    RenderedTranscript { text: format!("{}{}{}", head(omitted), blocks[start..].concat(), foot(included)), included, omitted }
 }
 
-/// [`render_transcript_html`] with the JS defaults (`UTC`, 8 MiB).
-pub fn render_transcript_html_default(meta: &TranscriptMeta, entries: &[Entry]) -> RenderedTranscript {
-    render_transcript_html(meta, entries, "UTC", MAX_TRANSCRIPT_BYTES)
+/// [`render_transcript_text`] with the JS defaults (`UTC`, 8 MiB).
+pub fn render_transcript_text_default(meta: &TranscriptMeta, entries: &[Entry]) -> RenderedTranscript {
+    render_transcript_text(meta, entries, "UTC", MAX_TRANSCRIPT_BYTES)
 }
 
 /// `fetchTranscriptMessages(channel, { max, deadlineMs })`: the channel history (100 per request, newest first),
@@ -394,7 +395,7 @@ pub async fn fetch_transcript_messages(app: &App, channel_id: ChannelId, max: us
 pub struct Transcript {
     pub file: CreateAttachment,
     pub dm_file: CreateAttachment,
-    pub html: String,
+    pub text: String,
     pub embed: CreateEmbed,
     pub count: usize,
     pub truncated: Option<&'static str>,
@@ -487,12 +488,12 @@ pub async fn build_transcript(
         generated_at: Some(app.clock().now_ms() as f64),
         generated_by_tag: generated_by.map(|p| p.tag.clone()).unwrap_or_else(|| "the bot".into()),
     };
-    let r = render_transcript_html(&meta, &entries, &tz, MAX_TRANSCRIPT_BYTES);
-    let name = format!("transcript-ticket-{num}.html");
+    let r = render_transcript_text(&meta, &entries, &tz, MAX_TRANSCRIPT_BYTES);
+    let name = format!("transcript-ticket-{num}.txt");
     let description = format!("Ticket #{num} transcript");
-    let file = CreateAttachment::bytes(r.html.clone().into_bytes(), name).description(description);
+    let file = CreateAttachment::bytes(r.text.clone().into_bytes(), name).description(description);
     let embed = transcript_embed(t, settings, deleted_by.map(|p| p.id.as_str()), r.included, r.omitted);
-    Ok(Transcript { dm_file: file.clone(), file, html: r.html, embed, count: r.included, truncated, omitted: r.omitted })
+    Ok(Transcript { dm_file: file.clone(), file, text: r.text, embed, count: r.included, truncated, omitted: r.omitted })
 }
 
 /// `Number.prototype.toFixed(1)`: the nearest one-decimal value, a tie going to the larger one.

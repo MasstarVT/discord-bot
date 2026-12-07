@@ -481,9 +481,9 @@ async fn claim_close_reopen_add_remove_rename_and_transcripts() {
     let staff_actor = svc::Actor::of(&t, gid(g), &member(&t, g, STAFF));
     let ok = svc::transcript_for_actor(&t, gid(g), &full, &channel, None, &staff_actor).await.ok().unwrap();
     let file = &ok.payload.files[0];
-    assert_eq!(file.filename, "transcript-ticket-0001.html");
-    let html = String::from_utf8(file.data.clone()).unwrap();
-    assert!(html.contains("message 0") && html.contains("message 2") && html.contains("3 message(s)"));
+    assert_eq!(file.filename, "transcript-ticket-0001.txt");
+    let text = String::from_utf8(file.data.clone()).unwrap();
+    assert!(text.contains("message 0") && text.contains("message 2") && text.contains("3 message(s)"));
     let r = svc::transcript_for_actor(&t, gid(g), &full, &channel, None, &staff_actor).await.err().unwrap();
     assert_eq!(r.code, "TRANSCRIPT_THROTTLED");
     t.reset_guilds(&[g]).await;
@@ -660,7 +660,7 @@ async fn delete_saves_the_transcript_then_deletes_and_blocks_other_actions() {
     running.await.unwrap().unwrap();
 
     let posted = io.sent(tc);
-    assert_eq!(posted[0]["files"][0]["name"], json!("transcript-ticket-0001.html"));
+    assert_eq!(posted[0]["files"][0]["name"], json!("transcript-ticket-0001.txt"));
     assert_eq!(posted[0]["embeds"][0]["title"], json!("📄 Ticket #0001 transcript"));
     let fields = posted[0]["embeds"][0]["fields"].as_array().unwrap();
     assert!(fields.iter().any(|f| f["name"] == "Deleted by" && f["value"] == json!(format!("<@{STAFF}>"))));

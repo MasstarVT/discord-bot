@@ -8126,7 +8126,7 @@
    ],
    "tz": "UTC",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl>\n</header><main>\n<article class=\"msg bot\" id=\"m-m1\"><div class=\"meta\"><span class=\"author\">&lt;b&gt;x&lt;/b&gt;</span> <span class=\"tag\">bob#0 · 1</span> <span class=\"badge\">BOT</span> <time datetime=\"2026-01-02T03:06:00.000Z\">2 Jan 2026, 03:06</time> <span class=\"edited\">(edited 7 Jun 2026, 08:09)</span></div><div class=\"reply\">↪ <a href=\"#m-m0&quot; onmouseover=&quot;x\">reply</a></div><div class=\"content\">&lt;img src=x onerror=alert(1)&gt;</div><div class=\"embed\"><div class=\"et\">&lt;i&gt;t&lt;/i&gt;</div><div class=\"ed\">&lt;u&gt;d&lt;/u&gt;</div><div class=\"ef\"><b>&lt;f&gt;</b><div>&lt;v&gt;</div></div><div class=\"eft\">&lt;foot&gt;</div></div><div class=\"embed\"></div><div class=\"att\">📎 x&quot;&gt;&lt;script&gt; (10 B)</div><div class=\"att\">📎 <a href=\"https://cdn.discordapp.com/a.png?x=&quot;y&quot;\" rel=\"noopener noreferrer nofollow\">ok.png</a> (2.0 KB)</div><div class=\"att\">📎 <a href=\"https://a.b/c\" rel=\"noopener noreferrer nofollow\">zero</a></div><div class=\"att\">🏷️ Sticker: &lt;sticker&gt;</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n────────────────────────────────────────────────\n\n<b>x</b> (bob#0) [BOT] · 2 Jan 2026, 03:06 (edited 7 Jun 2026, 08:09)\n  ↪ replying to an earlier message\n  <img src=x onerror=alert(1)>\n  │ <i>t</i>\n  │ <u>d</u>\n  │ <f>: <v>\n  │ <foot>\n  📎 x\"><script> (10 B)\n  📎 ok.png (2.0 KB) https://cdn.discordapp.com/a.png?x=\"y\"\n  📎 zero https://a.b/c\n  🏷️ Sticker: <sticker>\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
     "omitted": 0
    }
@@ -8184,7 +8184,7 @@
    ],
    "tz": "Asia/Tokyo",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 12:04</dd>\n<dt>Claimed by</dt><dd>mod#0</dd><dt>Closed</dt><dd>6 Nov 2026, 07:01</dd><dt>Reason</dt><dd>needs &lt;help&gt;</dd>\n<dt>Times</dt><dd>Asia/Tokyo</dd>\n</dl>\n</header><main>\n<article class=\"msg\" id=\"m-m1\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:06:00.000Z\">2 Jan 2026, 12:06</time></div><div class=\"content\">message 1</div></article>\n<article class=\"msg\" id=\"m-m2\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:07:00.000Z\">2 Jan 2026, 12:07</time></div><div class=\"content\">message 2</div></article>\n</main><footer>Generated 4 Sept 2026, 08:59 by mod#0 · 2 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 12:04\nClaimed by: mod#0\nClosed:     6 Nov 2026, 07:01\nReason:     needs <help>\nTimes:      Asia/Tokyo\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 12:06\n  message 1\n\nBob (bob#0) · 2 Jan 2026, 12:07\n  message 2\n\n────────────────────────────────────────────────\nGenerated 4 Sept 2026, 08:59 by mod#0 · 2 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 2,
     "omitted": 0
    }
@@ -8226,7 +8226,7 @@
    ],
    "tz": "America/New_York",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>1 Jan 2026, 22:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>America/New_York</dd>\n</dl>\n</header><main>\n<article class=\"msg\" id=\"m-m3\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:08:00.000Z\">1 Jan 2026, 22:08</time></div><div class=\"content\">message 3</div></article>\n</main><footer>Generated 3 Sept 2026, 19:59 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     1 Jan 2026, 22:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      America/New_York\n────────────────────────────────────────────────\n\nBob (bob#0) · 1 Jan 2026, 22:08\n  message 3\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 19:59 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
     "omitted": 0
    }
@@ -8268,7 +8268,7 @@
    ],
    "tz": "Not/AZone",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl>\n</header><main>\n<article class=\"msg\" id=\"m-m1\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:06:00.000Z\">2 Jan 2026, 03:06</time></div><div class=\"content\">message 1</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 03:06\n  message 1\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
     "omitted": 0
    }
@@ -8310,7 +8310,7 @@
    ],
    "tz": "UTC",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl><p class=\"note\">Only the last 5000 messages are included.</p>\n</header><main>\n<article class=\"msg\" id=\"m-m1\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:06:00.000Z\">2 Jan 2026, 03:06</time></div><div class=\"content\">message 1</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n\n! Only the last 5000 messages are included.\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 03:06\n  message 1\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
     "omitted": 0
    }
@@ -8352,7 +8352,7 @@
    ],
    "tz": "UTC",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>—</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl><p class=\"note\">The transcript stopped early (time limit); older messages are missing.</p>\n</header><main>\n<article class=\"msg\" id=\"m-m1\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:06:00.000Z\">2 Jan 2026, 03:06</time></div><div class=\"content\">message 1</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      —\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n\n! The transcript stopped early (time limit); older messages are missing.\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 03:06\n  message 1\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
     "omitted": 0
    }
@@ -8377,7 +8377,7 @@
    "entries": [],
    "tz": "Europe/London",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>Europe/London</dd>\n</dl>\n</header><main>\n</main><footer>Generated 4 Sept 2026, 00:59 by mod#0 · 0 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      Europe/London\n────────────────────────────────────────────────\n\n────────────────────────────────────────────────\nGenerated 4 Sept 2026, 00:59 by mod#0 · 0 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 0,
     "omitted": 0
    }
@@ -8435,7 +8435,7 @@
    ],
    "tz": "UTC",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl>\n</header><main>\n<article class=\"msg bot sys\" id=\"m-m2\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <span class=\"badge\">BOT</span> <time datetime=\"2026-01-02T03:07:00.000Z\">2 Jan 2026, 03:07</time></div><div class=\"sys\">pinned a message</div></article>\n<article class=\"msg sys\" id=\"m-m4\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:09:00.000Z\">2 Jan 2026, 03:09</time></div><div class=\"sys\">system message</div><div class=\"content\">message 4</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 2 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n────────────────────────────────────────────────\n\nBob (bob#0) [BOT] · 2 Jan 2026, 03:07\n  * pinned a message\n\nBob (bob#0) · 2 Jan 2026, 03:09\n  * system message\n  message 4\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 2 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 2,
     "omitted": 0
    }
@@ -11662,9 +11662,9 @@
    "tz": "UTC",
    "maxBytes": 4096,
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · My &lt;Guild&gt; — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>My &lt;Guild&gt;</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 03:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>UTC</dd>\n</dl><p class=\"note\">194 earlier messages are not included (file size limit).</p>\n</header><main>\n<article class=\"msg\" id=\"m-m194\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:49:00.000Z\">2 Jan 2026, 03:49</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n<article class=\"msg\" id=\"m-m195\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:50:00.000Z\">2 Jan 2026, 03:50</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n<article class=\"msg\" id=\"m-m196\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:51:00.000Z\">2 Jan 2026, 03:51</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n<article class=\"msg\" id=\"m-m197\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:52:00.000Z\">2 Jan 2026, 03:52</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n<article class=\"msg\" id=\"m-m198\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:53:00.000Z\">2 Jan 2026, 03:53</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n<article class=\"msg\" id=\"m-m199\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:54:00.000Z\">2 Jan 2026, 03:54</time></div><div class=\"content\">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div></article>\n</main><footer>Generated 3 Sept 2026, 23:59 by mod#0 · 6 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
-    "included": 6,
-    "omitted": 194
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 03:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      UTC\n\n! 180 earlier messages are not included (file size limit).\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 03:35\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:36\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:37\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:38\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:39\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:40\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:41\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:42\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:43\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:44\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:45\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:46\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:47\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:48\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:49\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:50\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:51\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:52\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:53\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nBob (bob#0) · 2 Jan 2026, 03:54\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\n────────────────────────────────────────────────\nGenerated 3 Sept 2026, 23:59 by mod#0 · 20 message(s)\nAttachment links point to Discord and may stop working.\n",
+    "included": 20,
+    "omitted": 180
    }
   },
   {
@@ -11704,8 +11704,119 @@
    ],
    "tz": "Australia/Lord_Howe",
    "out": {
-    "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ticket #0007 · Ünïcødé 🎫 — transcript</title>\n<style>body{background:#1e1f22;color:#dbdee1;font:14px/1.4 sans-serif;margin:0;padding:16px}h1{font-size:20px}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;color:#949ba4}dd{margin:0;color:#dbdee1}.msg{padding:6px 0;border-top:1px solid #2b2d31}.meta{color:#949ba4;font-size:12px}.author{color:#fff;font-weight:600;font-size:14px}.content{white-space:pre-wrap;word-wrap:break-word}.badge{background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;font-size:10px}.embed{border-left:4px solid #5865f2;background:#2b2d31;padding:6px 10px;margin:4px 0;white-space:pre-wrap}.et{font-weight:600}.sys,.att,.reply,.note{color:#949ba4;font-size:13px}a{color:#00a8fc}</style>\n</head><body>\n<header><h1>Ticket #0007</h1><dl>\n<dt>Server</dt><dd>Ünïcødé 🎫</dd><dt>Channel</dt><dd>#ticket-0007</dd><dt>Panel</dt><dd>Support</dd>\n<dt>Opened by</dt><dd>bob#0 (1)</dd><dt>Opened</dt><dd>2 Jan 2026, 14:04</dd>\n<dt>Claimed by</dt><dd>—</dd><dt>Closed</dt><dd>—</dd><dt>Reason</dt><dd>—</dd>\n<dt>Times</dt><dd>Australia/Lord_Howe</dd>\n</dl>\n</header><main>\n<article class=\"msg\" id=\"m-m5\"><div class=\"meta\"><span class=\"author\">Bob</span> <span class=\"tag\">bob#0 · 1</span> <time datetime=\"2026-01-02T03:10:00.000Z\">2 Jan 2026, 14:10</time></div><div class=\"content\">héllo 🎫 世界</div></article>\n</main><footer>Generated 4 Sept 2026, 10:29 by mod#0 · 1 message(s) · Attachment links point to Discord and may stop working.</footer>\n</body></html>\n",
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     Ünïcødé 🎫\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 14:04\nClaimed by: —\nClosed:     —\nReason:     —\nTimes:      Australia/Lord_Howe\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 14:10\n  héllo 🎫 世界\n\n────────────────────────────────────────────────\nGenerated 4 Sept 2026, 10:29 by mod#0 · 1 message(s)\nAttachment links point to Discord and may stop working.\n",
     "included": 1,
+    "omitted": 0
+   }
+  },
+  {
+   "name": "conversation",
+   "meta": {
+    "num": "0007",
+    "guildName": "My <Guild>",
+    "channelName": "ticket-0007",
+    "panelName": "Support",
+    "ownerTag": "bob#0",
+    "ownerId": "1",
+    "openedAt": 1767323040000,
+    "claimedTag": "mod#0",
+    "closedAt": null,
+    "reason": "two\r\nlines",
+    "truncated": null,
+    "generatedAt": 1788479940000,
+    "generatedByTag": "mod#0"
+   },
+   "entries": [
+    {
+     "id": "m1",
+     "authorId": "1",
+     "authorName": "Bob",
+     "authorTag": "bob#0",
+     "bot": false,
+     "createdTimestamp": 1767323160000,
+     "editedTimestamp": null,
+     "system": false,
+     "systemLabel": "",
+     "content": "line one\r\nline two  \n\n  indented\rold mac",
+     "replyToId": null,
+     "attachments": [],
+     "embeds": [
+      {
+       "title": "T\nT2",
+       "description": "d1\n\nd3",
+       "fields": [
+        {
+         "name": "a\nb",
+         "value": "c\nd"
+        }
+       ],
+       "footer": "f "
+      }
+     ],
+     "stickers": []
+    },
+    {
+     "id": "m2",
+     "authorId": "1",
+     "authorName": "bob#0",
+     "authorTag": "bob#0",
+     "bot": false,
+     "createdTimestamp": 1767323220000,
+     "editedTimestamp": null,
+     "system": false,
+     "systemLabel": "",
+     "content": " ",
+     "replyToId": "m1",
+     "attachments": [],
+     "embeds": [],
+     "stickers": []
+    },
+    {
+     "id": "m3",
+     "authorId": "1",
+     "authorName": "Ann",
+     "authorTag": "",
+     "bot": false,
+     "createdTimestamp": 1767323280000,
+     "editedTimestamp": 0,
+     "system": false,
+     "systemLabel": "",
+     "content": "message 3",
+     "replyToId": "nowhere",
+     "attachments": [
+      {
+       "name": "a b.txt",
+       "url": "https://cdn.discordapp.com/x",
+       "size": 1023
+      }
+     ],
+     "embeds": [],
+     "stickers": []
+    },
+    {
+     "id": "m4",
+     "authorId": "1",
+     "authorName": "Ann",
+     "authorTag": "bob#0",
+     "bot": false,
+     "createdTimestamp": 1767323340000,
+     "editedTimestamp": null,
+     "system": true,
+     "systemLabel": "joined the server",
+     "content": "hi",
+     "replyToId": "",
+     "attachments": [],
+     "embeds": [],
+     "stickers": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "tz": "Asia/Kolkata",
+   "out": {
+    "text": "Ticket #0007 transcript\n────────────────────────────────────────────────\nServer:     My <Guild>\nChannel:    #ticket-0007\nPanel:      Support\nOpened by:  bob#0 (1)\nOpened:     2 Jan 2026, 08:34\nClaimed by: mod#0\nClosed:     —\nReason:     two\n            lines\nTimes:      Asia/Kolkata\n────────────────────────────────────────────────\n\nBob (bob#0) · 2 Jan 2026, 08:36\n  line one\n  line two\n\n    indented\n  old mac\n  │ T\n  │ T2\n  │ d1\n  │\n  │ d3\n  │ a\n  │ b: c\n  │ d\n  │ f\n\nbob#0 · 2 Jan 2026, 08:37\n  ↪ replying to Bob\n\n\nAnn · 2 Jan 2026, 08:38\n  ↪ replying to an earlier message\n  message 3\n  📎 a b.txt (1023 B) https://cdn.discordapp.com/x\n\nAnn (bob#0) · 2 Jan 2026, 08:39\n  * joined the server\n  hi\n  🏷️ Sticker: s1\n  🏷️ Sticker: s2\n\n────────────────────────────────────────────────\nGenerated 4 Sept 2026, 05:29 by mod#0 · 4 message(s)\nAttachment links point to Discord and may stop working.\n",
+    "included": 4,
     "omitted": 0
    }
   }

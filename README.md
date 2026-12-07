@@ -22,7 +22,7 @@ Each bullet except the web dashboard is a module you can turn on or off with `/m
 - 🎉 **Giveaways** (MEE6: Giveaways) — button-entry giveaways with role requirements, weighted odds, reroll and XP or coin prizes.
 - 📊 **Polls** (MEE6: Polls) — single or multiple choice polls with live results and an end time.
 - 🌟 **Starboards** (MEE6: Starboards) — repost popular messages to a channel; several boards per server.
-- 🎫 **Ticketing** (MEE6: Ticketing) — ticket panels with buttons or a dropdown, categories, staff claim, HTML transcripts.
+- 🎫 **Ticketing** (MEE6: Ticketing) — ticket panels with buttons or a dropdown, categories, staff claim, plain-text transcripts that Discord previews.
 - 🔊 **Temporary Channels** (MEE6: Temporary Channels) — join-to-create voice hubs with owner controls (`/voice lock|limit|rename|...`).
 - 📈 **Statistics Channels** (MEE6: Statistics Channels) — counter channels for members, bots, online, peak online, boosts, channels, roles and more.
 - 🎂 **Birthdays** (MEE6: Birthdays) — `/birthday`, announcements at a chosen hour in the server's time zone and an optional birthday role.

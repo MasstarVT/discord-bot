@@ -46,7 +46,7 @@ const {
   isTicketStaff, canPerform, transitionFor, formatTicketNumber, sanitizeChannelName, validateNameFormat, renderChannelName,
   parseOptionEmoji, isUnicodeEmoji, classifyTicketRows, renameWindowCheck, buildTicketOverwrites, liveManagerRoleIds, resolveCategoryId,
   defaultPanelTemplate, templateUsesToken, clampTemplateForModal, isEmptyTemplate, buildPanelComponents, buildIntroRow, buildClosedRow,
-  disableButtons, escapeHtml, formatBytes, normalizeMessage, renderTranscriptHtml, describeDiscordError, isCategoryFullError,
+  disableButtons, escapeHtml, formatBytes, normalizeMessage, renderTranscriptText, describeDiscordError, isCategoryFullError,
   buildReasonModal, errorPayload, panelErrorPayload, refreshNote, buildNotice, normalizePanelName, RAW_SQL,
 } = svc;
 
@@ -441,68 +441,66 @@ test('escapeHtml and formatBytes', () => {
   assert.equal(formatBytes(3.4 * 1024 * 1024), '3.4 MB');
 });
 
-test('renderTranscriptHtml: escaping, no remote loads, the CSP', () => {
-  const nasty = entry(1, {
-    authorName: '<b>x</b>',
-    content: '<img src=x onerror=alert(1)>',
-    attachments: [{ name: 'x"><script>', url: 'javascript:alert(1)', size: 10 }, { name: 'ok.png', url: 'https://cdn.discordapp.com/a.png?x="y"', size: 2048 }],
-    embeds: [{ title: '<i>t</i>', description: '<u>d</u>', fields: [{ name: '<f>', value: '<v>' }], footer: '<foot>' }],
-    stickers: ['<sticker>'],
-    replyToId: 'm0" onmouseover="x',
+test('renderTranscriptText: a readable plain-text layout', () => {
+  const rich = entry(1, {
+    authorName: 'Bob',
+    content: 'line one\r\nline two\n',
+    editedTimestamp: Date.UTC(2026, 5, 7, 8, 9),
+    attachments: [{ name: 'x.png', url: 'javascript:alert(1)', size: 10 }, { name: 'ok.png', url: 'https://cdn.discordapp.com/a.png', size: 2048 }],
+    embeds: [{ title: 'T', description: 'd1\nd2', fields: [{ name: 'F', value: 'V' }], footer: 'foot' }, { title: '', description: '', fields: [], footer: '' }],
+    stickers: ['wave'],
+    bot: true,
   });
-  const { html, included, omitted } = renderTranscriptHtml(baseMeta(), [nasty]);
-  assert.equal(included, 1);
+  const reply = entry(2, { authorName: 'Ann', replyToId: 'm1' });
+  const orphan = entry(3, { replyToId: 'gone' });
+  const { text, included, omitted } = renderTranscriptText(baseMeta(), [rich, reply, orphan]);
+  assert.equal(included, 3);
   assert.equal(omitted, 0);
-  assert.ok(html.includes('&lt;img src=x'));
-  assert.ok(!/<img/i.test(html));
-  assert.ok(!/<script/i.test(html));
-  assert.ok(!/javascript:/i.test(html));
-  assert.ok(!/<[^>]*\ssrc=/i.test(html), 'no tag carries a src attribute');
-  assert.ok(!/<link/i.test(html));
-  assert.ok(!/<iframe/i.test(html));
-  assert.ok(html.includes('Content-Security-Policy'));
-  assert.ok(html.includes("default-src 'none'"));
-  assert.ok(html.includes('My &lt;Guild&gt;'));
-  assert.ok(html.includes('href="https://cdn.discordapp.com/a.png?x=&quot;y&quot;"'));
-  assert.ok(html.includes('rel="noopener noreferrer nofollow"'));
-  assert.ok(html.includes('2.0 KB'));
-  assert.ok(html.includes('href="#m-m0&quot; onmouseover=&quot;x"'));
-  // Every attribute value is escaped: no raw quote can close one early.
-  assert.ok(!html.includes('onmouseover="x'));
+  assert.ok(text.startsWith('Ticket #0007 transcript\n'));
+  assert.ok(text.includes('Server:     My <Guild>'));
+  assert.ok(text.includes('Bob (bob#0) [BOT] · '));
+  assert.ok(text.includes('  line one\n  line two\n'), 'content lines are indented and CRLF is normalised');
+  assert.ok(!text.includes('\r'));
+  assert.ok(text.includes('  │ T\n  │ d1\n  │ d2\n  │ F: V\n  │ foot'));
+  assert.ok(text.includes('  📎 x.png (10 B)\n'), 'a non-http link is left out');
+  assert.ok(text.includes('  📎 ok.png (2.0 KB) https://cdn.discordapp.com/a.png'));
+  assert.ok(text.includes('  🏷️ Sticker: wave'));
+  assert.ok(text.includes('(edited '));
+  assert.ok(text.includes('  ↪ replying to Bob'));
+  assert.ok(text.includes('  ↪ replying to an earlier message'));
+  assert.ok(!/ +\n/.test(text), 'no trailing spaces');
 });
 
-test('renderTranscriptHtml: the size cap keeps the newest messages', () => {
-  const entries = Array.from({ length: 200 }, (_, i) => entry(i, { content: 'x'.repeat(100) }));
-  const r = renderTranscriptHtml(baseMeta(), entries, { maxBytes: 4096 });
+test('renderTranscriptText: the size cap keeps the newest messages', () => {
+  const entries = Array.from({ length: 200 }, (_, i) => entry(i, { content: `msg-${i} ${'x'.repeat(100)}` }));
+  const r = renderTranscriptText(baseMeta(), entries, { maxBytes: 4096 });
   assert.ok(r.omitted > 0, 'something was omitted');
   assert.ok(r.included > 0, 'something fits');
   assert.equal(r.included + r.omitted, 200);
-  assert.ok(r.html.includes('earlier messages are not included'));
-  assert.ok(r.html.includes('id="m-m199"'), 'the newest message is kept');
-  assert.ok(!r.html.includes('id="m-m0"'), 'the oldest is dropped');
-  assert.ok(Buffer.byteLength(r.html) <= 4096);
-  // Chronological order is kept within the suffix.
-  const ids = [...r.html.matchAll(/id="m-m(\d+)"/g)].map((m) => Number(m[1]));
+  assert.ok(r.text.includes('earlier messages are not included'));
+  assert.ok(r.text.includes('msg-199 '), 'the newest message is kept');
+  assert.ok(!r.text.includes('msg-0 '), 'the oldest is dropped');
+  assert.ok(Buffer.byteLength(r.text) <= 4096);
+  const ids = [...r.text.matchAll(/msg-(\d+) /g)].map((m) => Number(m[1]));
   assert.deepEqual(ids, [...ids].sort((a, b) => a - b));
 
-  const all = renderTranscriptHtml(baseMeta(), entries);
+  const all = renderTranscriptText(baseMeta(), entries);
   assert.equal(all.omitted, 0);
-  assert.ok(!all.html.includes('earlier messages are not included'));
+  assert.ok(!all.text.includes('earlier messages are not included'));
 });
 
-test('renderTranscriptHtml: truncation notes, time zones and empty input', () => {
-  assert.ok(renderTranscriptHtml({ ...baseMeta(), truncated: 'limit' }, [entry(1)]).html.includes('Only the last 5000 messages'));
-  assert.ok(renderTranscriptHtml({ ...baseMeta(), truncated: 'time' }, [entry(1)]).html.includes('time limit'));
-  const zoned = renderTranscriptHtml(baseMeta(), [entry(1)], { timeZone: 'Asia/Tokyo' }).html;
-  assert.ok(zoned.includes('Asia/Tokyo'));
+test('renderTranscriptText: truncation notes, time zones and empty input', () => {
+  assert.ok(renderTranscriptText({ ...baseMeta(), truncated: 'limit' }, [entry(1)]).text.includes('Only the last 5000 messages'));
+  assert.ok(renderTranscriptText({ ...baseMeta(), truncated: 'time' }, [entry(1)]).text.includes('time limit'));
+  const zoned = renderTranscriptText(baseMeta(), [entry(1)], { timeZone: 'Asia/Tokyo' }).text;
+  assert.ok(zoned.includes('Times:      Asia/Tokyo'));
   assert.ok(zoned.includes('12:06'), 'times are shown in the zone (03:06 UTC is 12:06 in Tokyo)');
-  assert.ok(renderTranscriptHtml(baseMeta(), [entry(1)], { timeZone: 'Not/AZone' }).html.includes('<dd>UTC</dd>'));
-  const empty = renderTranscriptHtml(baseMeta(), []);
+  assert.ok(renderTranscriptText(baseMeta(), [entry(1)], { timeZone: 'Not/AZone' }).text.includes('Times:      UTC'));
+  const empty = renderTranscriptText(baseMeta(), []);
   assert.equal(empty.included, 0);
-  assert.ok(empty.html.includes('0 message(s)'));
-  const sys = renderTranscriptHtml(baseMeta(), [entry(2, { system: true, systemLabel: 'pinned a message', content: '', bot: true })]).html;
-  assert.ok(sys.includes('pinned a message'));
-  assert.ok(sys.includes('class="msg bot sys"'));
+  assert.ok(empty.text.includes('0 message(s)'));
+  const sys = renderTranscriptText(baseMeta(), [entry(2, { system: true, systemLabel: 'pinned a message', content: '', bot: true })]).text;
+  assert.ok(sys.includes('  * pinned a message'));
 });
 
 test('normalizeMessage resolves mentions in a single pass', () => {
@@ -1732,7 +1730,7 @@ test('DB: transcripts: staff only, throttled, and built from the channel history
   const ok = await svc.transcriptForActor(args(staff));
   assert.equal(ok.ok, true);
   const [file] = ok.payload.files;
-  assert.equal(file.name, 'transcript-ticket-0001.html');
+  assert.equal(file.name, 'transcript-ticket-0001.txt');
   const html = file.attachment.toString('utf8');
   assert.ok(html.includes('first &lt;b&gt;msg&lt;/b&gt; @alice'));
   assert.ok(html.includes('msg 250'), 'pages beyond the first 100 were read');
@@ -1799,12 +1797,12 @@ test('DB: delete: transcript to the channel and the opener, then the channel; a 
   assert.ok(full.w.guild.channels.cache.has(full.channel.id));
   assert.ok(savedA[0].text.includes('transcript was saved') && savedA[0].text.includes(`<#${tcA.id}>`) && savedA[0].text.includes('DM'));
   assert.equal(tcA.sent.length, 1);
-  assert.equal(tcA.sent[0].files[0].name, 'transcript-ticket-0001.html');
+  assert.equal(tcA.sent[0].files[0].name, 'transcript-ticket-0001.txt');
   assert.equal(tcA.sent[0].embeds[0].data.title, '📄 Ticket #0001 transcript');
   assert.deepEqual(tcA.sent[0].allowedMentions, { parse: [] });
   assert.equal(full.w.dms.length, 1);
   assert.equal(full.w.dms[0][0], '6001');
-  assert.equal(full.w.dms[0][1].files[0].name, 'transcript-ticket-0001.html');
+  assert.equal(full.w.dms[0][1].files[0].name, 'transcript-ticket-0001.txt');
   assert.ok(full.w.dms[0][1].embeds[0].data.footer.text.includes('Fake Guild'));
   assert.equal(lastSent(full.channel).embeds[0].data.title, '🗑️ Deleting Ticket');
 
@@ -2318,7 +2316,7 @@ test('DB: the Transcript button defers with a reply and answers with the file fo
   await svc.handleTicketButton(ok, tw.w.client);
   assert.deepEqual(ok.calls.map((c) => c[0]), ['deferReply', 'editReply']);
   assert.equal(ok.calls[0][1].ephemeral, true);
-  assert.equal(ok.calls[1][1].files[0].name, 'transcript-ticket-0001.html');
+  assert.equal(ok.calls[1][1].files[0].name, 'transcript-ticket-0001.txt');
 
   const again = buttonClick(tw, tw.staff, 'transcript');
   await svc.handleTicketButton(again, tw.w.client);
@@ -2835,7 +2833,7 @@ test('DB: /ticket claim, close, reopen, add, remove, rename and transcript', { s
 
   const transcript = await runTicket(tw, staff, { sub: 'transcript' });
   const reply = transcript.calls.at(-1);
-  assert.equal(reply[1].files[0].name, 'transcript-ticket-0001.html');
+  assert.equal(reply[1].files[0].name, 'transcript-ticket-0001.txt');
   assert.equal(lastEmbed(await runTicket(tw, staff, { sub: 'transcript' })).title, '⚠️  Please Wait');
   assert.equal(lastEmbed(await runTicket(tw, owner, { sub: 'transcript' })).title, '❌  Staff Only');
 

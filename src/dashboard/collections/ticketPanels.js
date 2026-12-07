@@ -291,7 +291,7 @@ export const collection = Object.freeze({
       field: 'transcriptChannelId',
       type: 'channel',
       label: 'Transcript channel',
-      description: 'Where the HTML transcript is posted when a ticket is deleted (the bot needs Send Messages, Embed Links and Attach Files). '
+      description: 'Where the transcript is posted when a ticket is deleted (the bot needs Send Messages, Embed Links and Attach Files). '
         + 'Empty: none.',
       channelTypes: [...POSTABLE_CHANNEL_KINDS],
       nullable: true,
