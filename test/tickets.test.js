@@ -1731,11 +1731,11 @@ test('DB: transcripts: staff only, throttled, and built from the channel history
   assert.equal(ok.ok, true);
   const [file] = ok.payload.files;
   assert.equal(file.name, 'transcript-ticket-0001.txt');
-  const html = file.attachment.toString('utf8');
-  assert.ok(html.includes('first &lt;b&gt;msg&lt;/b&gt; @alice'));
-  assert.ok(html.includes('msg 250'), 'pages beyond the first 100 were read');
-  assert.ok(html.indexOf('msg 2<') < html.indexOf('msg 250'), 'chronological');
-  assert.ok(html.includes('Europe/London'));
+  const text = file.attachment.toString('utf8');
+  assert.ok(text.includes('  first <b>msg</b> @alice\n'));
+  assert.ok(text.includes('msg 250'), 'pages beyond the first 100 were read');
+  assert.ok(text.indexOf('  msg 2\n') < text.indexOf('msg 250'), 'chronological');
+  assert.ok(text.includes('Europe/London'));
   assert.equal(ok.payload.embeds[0].data.title, '📄 Ticket #0001 transcript');
   assert.equal(ok.payload.embeds[0].data.fields.find((f) => f.name === 'Messages').value, '250');
   assert.equal(ok.payload.embeds[0].data.color, 0x123456);
