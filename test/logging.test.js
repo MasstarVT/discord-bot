@@ -1262,6 +1262,23 @@ test('guildMemberUpdate hook: partial old members log nothing fake, timeouts ded
   assert.deepEqual(channel.sent.slice(before).flatMap((p) => p.embeds.map((e) => e.title)), ['📝 Nickname Changed']);
 });
 
+test('guildMemberUpdate hook: a role the bot is deleting is not logged as removed from each holder', async () => {
+  const { guild, channel, settings } = logSetup(ALL_PERMS, { type: 'memberLogChannelId' });
+  const run = (oldMember, newMember) => hook('guildMemberUpdate').run(fakeCtx(guild, settings, { oldMember, newMember, member: newMember, oldKnown: true }));
+  markBotDeletion('evrole', 'events:cleanup');
+  await run(fakeMember({ roles: ['r1', 'evrole'] }), fakeMember({ roles: ['r1'] }));
+  await flushLogQueue();
+  assert.equal(channel.sent.length, 0, 'only the deleted role left: nothing to log');
+
+  // Another change in the same update still logs, without the deleted role.
+  await run(fakeMember({ roles: ['r1', 'evrole'] }), fakeMember({ roles: ['r2'] }));
+  await flushLogQueue();
+  assert.equal(channel.sent.length, 1);
+  const fields = firstEmbed(channel).fields;
+  assert.equal(fields.find((f) => f.name === '❌ Removed')?.value, '<@&r1>');
+  assert.equal(fields.find((f) => f.name === '✅ Added')?.value, '<@&r2>');
+});
+
 test('guildMemberUpdate hook: the bot member changing clears the dead-channel memo', async () => {
   const { guild, channel, settings } = logSetup(['ViewChannel'], { type: 'memberLogChannelId' });
   await sendLog(guild, 'MEMBER', neutralEmbed('x', 'y'), { settings });
