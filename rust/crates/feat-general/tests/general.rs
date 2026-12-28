@@ -425,6 +425,16 @@ async fn owner_names_the_owner_or_says_none_is_set() {
     assert_eq!(call.body["allowed_mentions"]["users"], json!(["123456789012345678"]));
     assert_eq!(owner::owner_id_of(Some("12345")), None);
     assert_eq!(owner::owner_id_of(Some("abcdefghijklmnopqr")), None);
+
+    // User app: registered for guilds, bot DMs and private channels, and answers outside a guild.
+    let payload = owner::command().payload();
+    assert_eq!(payload["contexts"], json!([0, 1, 2]));
+    assert_eq!(payload["integration_types"], json!([0, 1]));
+    assert_eq!(owner::command().metadata()["allowInDMs"], json!(true));
+    owned.responses.clear();
+    route_interaction(&owned, FakeInteraction::slash("owner").build()).await;
+    let dm = &owned.responses.calls()[0];
+    assert_eq!(dm.content(), Some("👑 <@123456789012345678> is the owner of this bot."));
 }
 
 // ── /settings ─────────────────────────────────────────────────────────────────

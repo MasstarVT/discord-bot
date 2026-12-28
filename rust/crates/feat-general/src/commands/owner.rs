@@ -1,18 +1,22 @@
 //! Port of `src/commands/utility/owner.js`: `/owner` shows who owns the bot (`BOT_OWNER_ID`). A core command with no
-//! subcommands.
+//! subcommands, usable as a user app in guilds, bot DMs and private channels.
 
 use bot_core::interaction_helpers::Payload;
 use bot_core::prelude::*;
 use serenity::all::{CreateAllowedMentions, UserId};
 
-/// The command's data.
+/// The command's data. Contexts: 0 guild, 1 bot DM, 2 private channel; integrations: 0 guild install, 1 user install.
 pub fn data() -> SlashCommand {
     SlashCommand::new("owner", "Show who owns this bot.")
+        .contexts(&[0, 1, 2])
+        .integration_types(&[0, 1])
 }
 
-/// The command (core, MEMBER).
+/// The command (core, MEMBER, allowed in DMs).
 pub fn command() -> CommandDef {
-    CommandDef::new("utility", data(), None, execute).permission_level(PermissionLevel::Member)
+    CommandDef::new("utility", data(), None, execute)
+        .permission_level(PermissionLevel::Member)
+        .allow_in_dms()
 }
 
 /// The owner id when `BOT_OWNER_ID` (trimmed) is a snowflake (`/^\d{17,20}$/`).

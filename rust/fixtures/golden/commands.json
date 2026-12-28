@@ -12545,17 +12545,20 @@
     "gated": true,
     "permissionLevel": 0,
     "subcommandPermissions": {},
-    "allowInDMs": false,
+    "allowInDMs": true,
     "hasAutocomplete": false,
     "payload": {
       "options": [],
       "name": "owner",
       "description": "Show who owns this bot.",
       "contexts": [
-        0
+        0,
+        1,
+        2
       ],
       "integration_types": [
-        0
+        0,
+        1
       ],
       "type": 1
     }

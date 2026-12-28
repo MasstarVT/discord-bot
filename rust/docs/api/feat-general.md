@@ -5,7 +5,7 @@ Ported all seven JS files to rust/crates/feat-general. The entry point is `regis
 - src/plugins/bot-joins.js -> src/plugins/bot_joins.rs: the guildReady hook, module null, 15 s timeout.
 - src/commands/utility/help.js -> src/commands/help.rs: works from the app's command registry. The list, `/help command:` and the autocomplete all match the JS for the full bot's 79 commands.
 - src/commands/utility/info.js -> src/commands/info.rs: user, server and role subcommands. The embeds are built purely from plain views, and the REST counts are kept for 60 s per app (at most 500 entries).
-- src/commands/utility/owner.js -> src/commands/owner.rs: owner.js has no subcommands and uses no Node internals, so there was nothing to emulate. It is a straight port of the single command.
+- src/commands/utility/owner.js -> src/commands/owner.rs: owner.js has no subcommands and uses no Node internals, so there was nothing to emulate. It is a straight port of the single command, including its user-install integration types and DM contexts.
 - src/commands/admin/module.js -> src/commands/module.rs: list, enable, disable and the autocomplete. Disabling leveling clears `voice:start:{g}:*`; enabling invites spawns `feat_logging::invite_tracker::refresh_snapshot`.
 - src/commands/admin/settings.js -> src/commands/settings.rs: show, timezone, color, prefix, urban, and timezone-role add/remove/list, plus the autocomplete. It re-exports the timezone helpers from bot-util, as the JS does.
 
