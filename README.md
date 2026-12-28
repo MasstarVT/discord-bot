@@ -134,7 +134,7 @@ Each bullet except the web dashboard is a module you can turn on or off with `/m
 | `/help` | Core | Everyone | Show the commands you can use here. |
 | `/info` | Core | Everyone | User, server and role info (MEE6 /user-info /server-info /role-info) |
 | `/module` | Core | Admins | Turn bot modules on or off for this server. |
-| `/owner` | Core | Everyone | Show who owns this bot (pings the bot owner). |
+| `/owner` | Core | Everyone | Show who owns this bot (pings the bot owner). Works as a user app anywhere, including DMs, once installed to your account. |
 | `/settings` | Core | Admins | Server settings: timezone, timezone roles (e.g. @CST), embed colour, custom-command prefix, /search urban (MEE6 Settings). |
 | `/timestamp` | Core | Everyone | Turn a time ("fri 7pm", "tomorrow 18:30", "7pm CST") into a Discord timestamp everyone sees in their own timezone. |
 | `/timezone` | Core | Everyone | Save your own timezone for /timestamp, see which one it uses, or clear it. |

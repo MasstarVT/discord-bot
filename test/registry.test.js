@@ -266,6 +266,27 @@ test('buildCommandPayload makes commands guild-only unless allowInDMs', () => {
   assert.equal(dm.integration_types, undefined);
 });
 
+test('/owner is a user app command and answers in DMs without a guild', async () => {
+  const owner = await load(join(SRC, 'commands', 'utility', 'owner.js'));
+  assert.equal(owner.allowInDMs, true);
+  const payload = buildCommandPayload(owner);
+  assert.deepEqual(payload.contexts, [0, 1, 2]);
+  assert.deepEqual(payload.integration_types, [0, 1]);
+
+  const prev = process.env.BOT_OWNER_ID;
+  process.env.BOT_OWNER_ID = '123456789012345678';
+  try {
+    const client = routerClient({ owner });
+    const dm = chat('owner', { inGuild: () => false, inCachedGuild: () => false, guildId: null });
+    await routeInteraction(dm, client);
+    assert.equal(dm.replies[0].content, '👑 <@123456789012345678> is the owner of this bot.');
+    assert.deepEqual(dm.replies[0].allowedMentions, { users: ['123456789012345678'] });
+    assert.equal(dm.replies[0].ephemeral, undefined, 'the answer is public');
+  } finally {
+    if (prev === undefined) delete process.env.BOT_OWNER_ID; else process.env.BOT_OWNER_ID = prev;
+  }
+});
+
 test('the deploy hash covers the deploy target and ignores payload order (R270)', () => {
   const a = { name: 'a', description: 'a' };
   const b = { name: 'b', description: 'b' };

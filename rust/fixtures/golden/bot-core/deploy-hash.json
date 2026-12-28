@@ -1,9 +1,9 @@
 {
   "clientId": "123456789012345678",
   "guildId": "987654321098765432",
-  "global": "d2901535b16220c821d57a946c675bfdb780a1a4d6bf4f710073048da9b67979",
-  "guild": "a4e4d26bbfc1c5f4e4431cce2cf497c562bccc01f8df7f65c5769d63895160ee",
-  "reversedGlobal": "d2901535b16220c821d57a946c675bfdb780a1a4d6bf4f710073048da9b67979",
+  "global": "a7106981330fe568f73e375e6eae2fa73204d7bb1f517cd00ddde1c598f25c2b",
+  "guild": "f77607c7e926c2b16706b28b04fd38e345a882e44fedd455388e6c5b5823577e",
+  "reversedGlobal": "a7106981330fe568f73e375e6eae2fa73204d7bb1f517cd00ddde1c598f25c2b",
   "sortedNames": [
     "achievement-config",
     "achievements",
