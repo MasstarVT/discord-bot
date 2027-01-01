@@ -1,5 +1,5 @@
 // ── Bot-caused deletion tracker ────────────────────────────────────────────────
-// Records which message (or channel) deletions the bot caused, so log hooks can tell
+// Records which message, channel (or role) deletions the bot caused, so log hooks can tell
 // them apart from deletions by members. In-memory and per shard; no imports.
 
 const MAX_ENTRIES = 10_000;

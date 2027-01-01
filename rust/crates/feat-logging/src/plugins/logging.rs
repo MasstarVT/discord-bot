@@ -367,7 +367,12 @@ async fn on_member_update(ctx: Arc<HookCtx<GuildMemberUpdate>>) -> BotResult {
     let old = d.old_member.as_ref().map(|m| adapters::log_member(app, g, m));
     let new = adapters::log_member(app, g, &d.member);
     let now = now(app);
-    let diff = ev::diff_member_update(old.as_ref(), &new, d.old_known, now);
+    let mut diff = ev::diff_member_update(old.as_ref(), &new, d.old_known, now);
+    // A role the bot deleted (an ended event's access role) is taken from every holder: not one log per member.
+    diff.roles = diff.roles.take().and_then(|r| {
+        let removed: Vec<String> = r.removed.into_iter().filter(|id| was_deleted_by_bot(app, id).is_none()).collect();
+        (!r.added.is_empty() || !removed.is_empty()).then_some(ev::RolesChange { added: r.added, removed })
+    });
 
     // One embed per changed part, in this order.
     if let Some(r) = &diff.roles
