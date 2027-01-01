@@ -30,9 +30,9 @@
     "@napi-rs/canvas": "^0.1.56",
     "@prisma/client": "^5.22.0",
     "chalk": "^5.3.0",
-    "discord.js": "^14.28.1",
+    "discord.js": "^14.29.0",
     "dotenv": "^16.4.5",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "ioredis": "^5.4.1",
     "prisma": "5.22.0"
   },
